@@ -20,6 +20,7 @@
         "menu_type_desktop": "mega",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": false,
+        "mega-menu-decorative-image": "shopify://shop_images/Rectangle_191.png",
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
         "enable_search_icon": false,
