@@ -294,3 +294,196 @@
     display: none;
   }
 }
+
+/* Shared page title / section title */
+.oph-page-title {
+  margin: 0;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: clamp(3.6rem, 3.7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: rgb(10, 33, 10);
+}
+.oph-section-title {
+  margin: 0 0 5rem;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgb(10, 33, 10);
+}
+
+/* Journal listing (Figma: Blog 1v) */
+.oph-blog {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  color: rgb(10, 33, 10);
+}
+.oph-blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6rem 2rem;
+  margin: 3.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.oph-blog__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.oph-blog__media {
+  aspect-ratio: 549 / 600;
+  overflow: hidden;
+  background: rgba(104, 117, 101, 0.15);
+}
+.oph-blog__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.oph-blog__link:hover .oph-blog__media img {
+  transform: scale(1.03);
+}
+.oph-blog__title {
+  max-width: 38.7rem;
+  margin: 2rem 0 0;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.oph-blog__date {
+  margin: 0.5rem 0 0;
+  font-size: 1.2rem;
+  color: rgb(104, 117, 101);
+}
+.oph-blog__excerpt {
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  line-height: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.oph-pagination {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 12.8rem;
+  font-size: 1.3rem;
+}
+.oph-pagination a,
+.oph-pagination span {
+  color: rgb(104, 117, 101);
+  text-decoration: none;
+}
+.oph-pagination [aria-current='page'],
+.oph-pagination a:hover {
+  color: rgb(10, 33, 10);
+  text-decoration: underline;
+}
+@media screen and (max-width: 989px) {
+  .oph-blog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 749px) {
+  .oph-blog {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .oph-blog__grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Journal article (Figma: Blog Open 2v) */
+.oph-article {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  color: rgb(10, 33, 10);
+}
+.oph-article__title {
+  max-width: 126.2rem;
+}
+.oph-article__column {
+  max-width: 83.4rem;
+  margin: 6.8rem auto 0;
+}
+.oph-article__meta {
+  margin: 0 0 2.5rem;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: rgb(104, 117, 101);
+}
+.oph-article__intro,
+.oph-article__content {
+  font-size: 1.3rem;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.oph-article__intro p,
+.oph-article__content p {
+  margin: 0 0 1.5rem;
+}
+.oph-article__hero {
+  margin: 4rem 0;
+  aspect-ratio: 834 / 576;
+  overflow: hidden;
+}
+.oph-article__hero img {
+  height: 100%;
+  object-fit: cover;
+}
+.oph-article__hero img,
+.oph-article__content img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.oph-article__content p:has(> img),
+.oph-article__content p:has(> a > img) {
+  margin: 4rem 0;
+}
+/* Two images in one paragraph → side by side */
+.oph-article__content p:has(> img + img) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.oph-article__content p:has(> img + img) img {
+  height: 100%;
+  object-fit: cover;
+}
+.oph-article__content h2,
+.oph-article__content h3 {
+  margin: 6rem 0 2rem;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.oph-article__products {
+  margin-top: 11rem;
+}
+@media screen and (max-width: 749px) {
+  .oph-article {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .oph-article__column {
+    margin-top: 4rem;
+  }
+}

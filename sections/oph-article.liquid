@@ -1,0 +1,85 @@
+{%- comment -%}
+  Opheleia — journal article (Figma: Blog Open 2v)
+  Featured products come from the article metafield custom.featured_products (list of products).
+  In the article body, two images in the same paragraph are shown side by side.
+{%- endcomment -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+<article class="oph-article section-{{ section.id }}-padding">
+  <h1 class="oph-page-title oph-article__title">{{ article.title | escape }}</h1>
+
+  <div class="oph-article__column">
+    {%- if section.settings.show_date -%}
+      <p class="oph-article__meta">{{ article.published_at | date: '%d/%m/%y' }}</p>
+    {%- endif -%}
+
+    {%- if article.excerpt.size > 0 and section.settings.show_excerpt -%}
+      <div class="oph-article__intro rte">{{ article.excerpt }}</div>
+    {%- endif -%}
+
+    {%- if article.image and section.settings.show_image -%}
+      <div class="oph-article__hero">
+        {{ article.image | image_url: width: 1800 | image_tag: sizes: '(min-width: 990px) 834px, 100vw', widths: '600, 900, 1200, 1800', loading: 'eager', fetchpriority: 'high', alt: article.image.alt | escape }}
+      </div>
+    {%- endif -%}
+
+    <div class="oph-article__content rte">
+      {{ article.content }}
+    </div>
+  </div>
+
+  {%- assign featured_products = article.metafields.custom.featured_products.value -%}
+  {%- if featured_products.size > 0 -%}
+    <div class="oph-article__products">
+      <h2 class="oph-section-title">{{ section.settings.products_heading | escape }}</h2>
+      <ul class="grid product-grid grid--2-col-tablet-down grid--4-col-desktop" role="list">
+        {%- for product in featured_products limit: 4 -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'adapt',
+              image_shape: 'default',
+              show_secondary_image: true,
+              show_vendor: false,
+              show_rating: false,
+              lazy_load: true,
+              skip_styles: true,
+              quick_add: 'none',
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt as intro", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
+    { "type": "text", "id": "products_heading", "label": "Featured products heading", "default": "Featured products" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 100 }
+  ]
+}
+{% endschema %}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
