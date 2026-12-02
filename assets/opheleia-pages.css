@@ -487,3 +487,55 @@
     margin-top: 4rem;
   }
 }
+
+/* Collection — mobile (Figma: Shop all, 320) */
+@media screen and (max-width: 749px) {
+  .collection-hero__inner.page-width,
+  .collection.page-width,
+  .facets-container.page-width,
+  .facets-wrapper.page-width {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .collection-hero__text-wrapper {
+    padding-top: 6rem;
+  }
+  .collection-hero__title {
+    margin-top: 0;
+    font-size: 2.4rem;
+  }
+  .collection-hero__description {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    line-height: normal;
+  }
+  .facets-container-drawer {
+    display: flex;
+    justify-content: center;
+  }
+  .facets-container-drawer .mobile-facets__wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+  }
+  .mobile-facets__open-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  .mobile-facets__open {
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+  #product-grid {
+    row-gap: 4rem;
+    margin-top: 2rem;
+  }
+  #product-grid .card__media .media,
+  #product-grid .card__inner {
+    --ratio-percent: 146.6667% !important;
+  }
+  #product-grid .card__information {
+    padding-top: 1rem;
+  }
+}

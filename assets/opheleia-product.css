@@ -431,3 +431,48 @@
     display: none;
   }
 }
+
+/* Tablet (Figma: locket product, 744) */
+.product__info-container .product-form__input--pill input[type='radio'] + label {
+  white-space: nowrap;
+}
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  product-info > .page-width {
+    padding: 0 2rem;
+  }
+  .product.grid {
+    column-gap: 2rem;
+  }
+  .product--medium:not(.product--no-media) .product__media-wrapper {
+    width: calc(48.6% - 1rem);
+    max-width: none;
+    margin-left: 0;
+  }
+  .product--medium:not(.product--no-media) .product__info-wrapper {
+    width: calc(51.4% - 1rem);
+    max-width: none;
+    padding: 0;
+  }
+  .product__info-container {
+    max-width: 34.1rem;
+    padding-top: 6rem;
+  }
+  .product-media-container.constrain-height .media {
+    height: auto;
+    padding-top: 111%;
+  }
+  .product__media-list .product__media-item + .product__media-item {
+    margin-top: 2rem;
+  }
+}
+@media screen and (max-width: 989px) {
+  .product__info-container variant-selects .product-form__input--pill {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+  }
+  .product__info-container .product-form__input--pill .oph-size-guide-link {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+}
