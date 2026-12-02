@@ -1,0 +1,140 @@
+/* Opheleia — 404 and technical (legal/policy) pages */
+
+/* 404 (Figma: 404 error) */
+.oph-404 {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 5.5rem);
+  min-height: calc(100svh - 5.5rem);
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+.oph-404--no-image {
+  background: rgb(104, 117, 101);
+}
+.oph-404__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.oph-404__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--overlay, 0.3));
+}
+.oph-404__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 2rem;
+}
+.oph-404__mark {
+  width: 5.9rem;
+  height: 5.9rem;
+  margin-bottom: 3rem;
+  filter: brightness(0) invert(1);
+}
+.oph-404__title {
+  margin: 0;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: clamp(3.6rem, 3.7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: inherit;
+}
+.oph-404__text {
+  max-width: 38.9rem;
+  margin-top: 3rem;
+  font-size: 1.3rem;
+  line-height: normal;
+}
+.oph-404__text p {
+  margin: 0;
+}
+.oph-404__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17.4rem;
+  min-height: 4.6rem;
+  margin-top: 4rem;
+  padding: 0 2rem;
+  background: rgba(246, 244, 238, 0.5);
+  color: #fff;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.oph-404__button:hover {
+  background: rgb(246, 244, 238);
+  color: rgb(10, 33, 10);
+}
+
+/* Technical pages (Figma: Technical page template) — default page template + Shopify policies */
+.oph-legal,
+.shopify-policy__container {
+  max-width: calc(83.4rem + 3rem);
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  color: rgb(10, 33, 10);
+}
+.oph-legal .main-page-title,
+.shopify-policy__title h1 {
+  margin: 0 0 8rem;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: clamp(3.6rem, 3.7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+.shopify-policy__container {
+  padding-top: 8rem;
+  padding-bottom: 10rem;
+}
+.oph-legal .rte,
+.shopify-policy__body .rte {
+  font-size: 1.3rem;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.oph-legal .rte p,
+.shopify-policy__body .rte p {
+  margin: 0 0 1.5rem;
+}
+.oph-legal .rte ul,
+.shopify-policy__body .rte ul {
+  margin: 0 0 1.5rem;
+  padding-left: 2rem;
+}
+.oph-legal .rte h2,
+.oph-legal .rte h3,
+.shopify-policy__body .rte h2,
+.shopify-policy__body .rte h3 {
+  margin: 8rem 0 2rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(10, 33, 10, 0.1);
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+.oph-legal .rte > h2:first-child,
+.oph-legal .rte > h3:first-child,
+.shopify-policy__body .rte > h2:first-child,
+.shopify-policy__body .rte > h3:first-child {
+  margin-top: 0;
+}

@@ -1,20 +1,18 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-404",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/a3da64493c7c527dc3c5a95603cd57501a141e0e.jpg",
+        "overlay": 30,
+        "show_monogram": true,
+        "heading": "404 error\npage is not found",
+        "text": "<p>The page you’re searching for has slipped away.<br/>But timeless jewellery and inspiring stories are just a click away</p>",
+        "button_label": "View catalog",
+        "button_link": "shopify://collections/all"
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main"]
 }
+
