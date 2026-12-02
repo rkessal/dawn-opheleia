@@ -52,6 +52,15 @@
             block: block,
             picker_type: picker_type
           %}
+          {%- assign option_name = option.name | downcase -%}
+          {%- if option_name contains 'size' -%}
+            {%- assign size_guide_block = section.blocks | where: 'type', 'size_guide' | first -%}
+            {%- if size_guide_block -%}
+              <button type="button" class="oph-size-guide-link" data-drawer-open="SizeGuide-{{ section.id }}">
+                {{- size_guide_block.settings.link_label -}}
+              </button>
+            {%- endif -%}
+          {%- endif -%}
         </fieldset>
       {%- else -%}
         <div class="product-form__input product-form__input--dropdown">

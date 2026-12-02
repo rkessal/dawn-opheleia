@@ -196,6 +196,8 @@
                 </p>
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
+              {%- when 'size_guide' -%}
+                {%- render 'oph-size-guide', block: block, product: product -%}
               {%- when 'collapsible_tab' -%}
                 <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                   <details id="Details-{{ block.id }}-{{ section.id }}"{% unless first_tab_rendered %} open{% endunless %}>
@@ -850,6 +852,46 @@
       "type": "quantity_selector",
       "name": "t:sections.main-product.blocks.quantity_selector.name",
       "limit": 1
+    },
+    {
+      "type": "size_guide",
+      "name": "Size guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Adds a \"Size guide\" link next to the Size option. Put the size table in a page (insert a table in the page content). A product can use its own page through the product metafield custom.size_guide (page reference)."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Size guide"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Size guide"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Our philosophy blends timeless design with conscious choices, creating jewellery you can wear with pride for years to come.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Default size table page"
+        },
+        {
+          "type": "richtext",
+          "id": "note",
+          "label": "Note",
+          "default": "<p>For more information please contact us via email: <a href=\"mailto:opheleia@info.com\">opheleia@info.com</a></p>"
+        }
+      ]
     },
     {
       "type": "variant_picker",

@@ -1,0 +1,85 @@
+{% comment %}
+  Opheleia — "Notify me when available" (Figma: Product page / SOLD OUT)
+  No app: sends a contact form to the store email with the product and variant.
+
+  Accepts:
+  - product: product
+  - section_id: section id
+{% endcomment %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign drawer_id = 'NotifyMe-' | append: section_id
+  assign form_id = 'NotifyMeForm-' | append: section_id
+-%}
+<button
+  type="button"
+  class="oph-notify-button button button--full-width"
+  data-drawer-open="{{ drawer_id }}"
+  data-notify-button="{{ section_id }}"
+  {% if variant.available %}hidden{% endif %}
+>
+  Notify me when available
+</button>
+
+<oph-drawer id="{{ drawer_id }}" hidden>
+  <div class="oph-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="{{ drawer_id }}-title">
+    <div class="oph-drawer__head">
+      {%- render 'oph-drawer-close' -%}
+    </div>
+    <div class="oph-drawer__body">
+      <img src="{{ 'icon-monogram.svg' | asset_url }}" class="oph-drawer__mark" alt="" width="40" height="40" loading="lazy">
+      <h2 class="oph-drawer__title" id="{{ drawer_id }}-title">Notify me</h2>
+      {%- form 'contact', id: form_id, class: 'oph-notify-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="oph-drawer__text" data-open-drawer-on-load>Thank you — we will email you as soon as this piece is back.</p>
+        {%- else -%}
+          <p class="oph-drawer__text">Leave your email and we will let you know when this piece is available again.</p>
+          <div class="oph-drawer__form">
+            <input type="hidden" name="contact[tags]" value="back-in-stock">
+            <input
+              type="hidden"
+              name="contact[body]"
+              value="Back in stock request: {{ product.title | escape }} — {{ variant.title | escape }} ({{ shop.url }}{{ variant.url }})"
+              data-notify-body="{{ section_id }}"
+              data-product-title="{{ product.title | escape }}"
+              data-product-url="{{ shop.url }}{{ product.url }}"
+            >
+            <label class="visually-hidden" for="{{ form_id }}-email">{{ 'customer.login_page.email' | t }}</label>
+            <input
+              type="email"
+              id="{{ form_id }}-email"
+              name="contact[email]"
+              placeholder="Email"
+              autocomplete="email"
+              required
+              value="{{ customer.email }}"
+            >
+            {%- if form.errors -%}
+              <p class="oph-drawer__message" role="alert" data-open-drawer-on-load>{{ form.errors | default_errors }}</p>
+            {%- endif -%}
+            <button type="submit" class="oph-drawer__button">Notify me</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</oph-drawer>
+
+<script>
+  (() => {
+    const sectionId = {{ section_id | json }};
+    const init = () => {
+      if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
+      subscribe(PUB_SUB_EVENTS.variantChange, ({ data }) => {
+        if (data.sectionId !== sectionId) return;
+        const button = document.querySelector(`[data-notify-button="${sectionId}"]`);
+        if (button) button.hidden = !data.variant || data.variant.available;
+        const body = document.querySelector(`[data-notify-body="${sectionId}"]`);
+        if (body && data.variant) {
+          body.value = `Back in stock request: ${body.dataset.productTitle} — ${data.variant.title} (${body.dataset.productUrl}?variant=${data.variant.id})`;
+        }
+      });
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+  })();
+</script>

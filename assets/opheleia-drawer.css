@@ -1,0 +1,171 @@
+/* Opheleia — side drawer (Figma: Size guide / Wishlist login) */
+oph-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: block;
+}
+oph-drawer[hidden] {
+  display: none;
+}
+.oph-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: 44.7rem;
+  max-width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.4rem 2rem 4rem;
+  background: rgb(246, 244, 238);
+  color: rgb(10, 33, 10);
+  box-shadow: -1px -1px 3px 0 rgba(0, 0, 0, 0.25);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+oph-drawer.is-open .oph-drawer__panel {
+  transform: translateX(0);
+}
+.oph-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.1rem;
+}
+.oph-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  padding: 0;
+  border: 1px solid rgba(10, 33, 10, 0.2);
+  background: none;
+  color: rgb(10, 33, 10);
+  cursor: pointer;
+}
+.oph-drawer__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.oph-drawer__label {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+.oph-drawer__body {
+  padding-top: 5rem;
+  text-align: center;
+}
+.oph-drawer__mark {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+}
+.oph-drawer__title {
+  margin: 0 0 2rem;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.oph-drawer__text {
+  font-size: 1.3rem;
+  line-height: normal;
+}
+.oph-drawer__text p {
+  margin: 0;
+}
+body.oph-drawer-lock {
+  overflow: hidden;
+}
+
+/* Size guide table */
+.oph-size-guide__table {
+  margin-top: 6.4rem;
+}
+.oph-size-guide__table table,
+.oph-size-guide__table.rte table {
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+.oph-size-guide__table th,
+.oph-size-guide__table td,
+.oph-size-guide__table.rte table th,
+.oph-size-guide__table.rte table td {
+  height: 4.7rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(10, 33, 10, 0.2);
+  box-shadow: none;
+  font-weight: 400;
+  text-align: center;
+  color: rgb(104, 117, 101);
+}
+.oph-size-guide__table.rte table th:first-child,
+.oph-size-guide__table.rte table td:first-child {
+  color: rgb(10, 33, 10);
+}
+.oph-size-guide__note {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+  color: rgb(104, 117, 101);
+}
+.oph-size-guide__note a {
+  color: inherit;
+}
+
+/* Small forms inside drawers (notify me, login) */
+.oph-drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 4rem;
+  text-align: left;
+}
+.oph-drawer__form input[type='email'],
+.oph-drawer__form input[type='password'],
+.oph-drawer__form input[type='text'] {
+  width: 100%;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(10, 33, 10, 0.2);
+  background: none;
+  font: inherit;
+  font-size: 1.2rem;
+  color: rgb(10, 33, 10);
+  outline: none;
+}
+.oph-drawer__form input:focus {
+  border-bottom-color: rgb(10, 33, 10);
+}
+.oph-drawer__form input::placeholder {
+  color: rgb(104, 117, 101);
+}
+.oph-drawer__button {
+  min-height: 4.6rem;
+  border: 1px solid rgb(10, 33, 10);
+  background: rgb(10, 33, 10);
+  color: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.oph-drawer__button--outline {
+  background: none;
+  color: rgb(10, 33, 10);
+}
+.oph-drawer__message {
+  font-size: 1.2rem;
+  color: rgb(104, 117, 101);
+  text-align: center;
+}

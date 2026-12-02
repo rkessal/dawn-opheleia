@@ -34,6 +34,16 @@
             "swatch_shape": "circle"
           }
         },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "link_label": "Size guide",
+            "heading": "Size guide",
+            "text": "<p>Our philosophy blends timeless design with conscious choices, creating jewellery you can wear with pride for years to come.</p>",
+            "page": "",
+            "note": "<p>For more information please contact us via email: <a href=\"mailto:opheleia@info.com\">opheleia@info.com</a></p>"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -101,6 +111,7 @@
         "vendor",
         "price",
         "variant_picker",
+        "size_guide",
         "buy_buttons",
         "collapsible_tab_TGzX6c",
         "collapsible_tab_mAHNez",

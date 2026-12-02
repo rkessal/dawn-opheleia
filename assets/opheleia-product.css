@@ -64,6 +64,8 @@
 }
 .product__info-container .product-form__input--pill input[type='radio'].disabled:checked + label,
 .product__info-container .product-form__input--pill input[type='radio']:disabled:checked + label {
+  color: rgb(var(--oph-green));
+  background: none;
   text-decoration: underline line-through;
 }
 
@@ -182,4 +184,52 @@
     max-width: calc(549 / 1728 * 100vw);
     padding-top: 15rem;
   }
+}
+
+/* Size guide link, right-aligned on the Size row */
+.product__info-container .product-form__input--pill .oph-size-guide-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.2rem;
+  text-transform: none;
+  color: rgb(var(--oph-grey));
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  cursor: pointer;
+}
+.product__info-container .product-form__input--pill .oph-size-guide-link:hover {
+  color: rgb(var(--oph-green));
+}
+.product__info-container variant-selects .product-form__input--pill {
+  width: 100%;
+}
+
+/* Sold out + notify me (Figma: Product page / SOLD OUT) */
+.product__info-container .product-form__submit[disabled],
+.product__info-container .product-form__submit[aria-disabled='true'] {
+  background-color: rgb(var(--oph-grey));
+  opacity: 1;
+  cursor: default;
+}
+.product__info-container .oph-notify-button {
+  width: 100%;
+  min-height: 4.6rem;
+  margin-top: 1.5rem;
+  background-color: rgb(var(--oph-green));
+  color: #fff;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+.product__info-container .oph-notify-button[hidden] {
+  display: none;
+}
+.product__info-container .oph-notify-button::before,
+.product__info-container .oph-notify-button::after {
+  box-shadow: none;
+}
+.product__info-container variant-selects .product-form__input {
+  max-width: none;
 }

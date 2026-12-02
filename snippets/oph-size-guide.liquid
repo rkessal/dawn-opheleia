@@ -1,0 +1,50 @@
+{% comment %}
+  Opheleia — size guide drawer (Figma: Product page / Size guide)
+  Table source, in order: product metafield custom.size_guide (page reference),
+  the block's page setting, then a placeholder table until the client sends content.
+
+  Accepts:
+  - block: size_guide block
+  - product: product
+{% endcomment %}
+{%- liquid
+  assign guide_page = product.metafields.custom.size_guide.value | default: block.settings.page
+  assign drawer_id = 'SizeGuide-' | append: section.id
+-%}
+<oph-drawer id="{{ drawer_id }}" hidden {{ block.shopify_attributes }}>
+  <div class="oph-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="{{ drawer_id }}-title">
+    <div class="oph-drawer__head">
+      {%- render 'oph-drawer-close' -%}
+    </div>
+    <div class="oph-drawer__body">
+      <img src="{{ 'icon-monogram.svg' | asset_url }}" class="oph-drawer__mark" alt="" width="40" height="40" loading="lazy">
+      <h2 class="oph-drawer__title" id="{{ drawer_id }}-title">{{ block.settings.heading }}</h2>
+      {%- if block.settings.text != blank -%}
+        <div class="oph-drawer__text">{{ block.settings.text }}</div>
+      {%- endif -%}
+
+      <div class="oph-size-guide__table rte">
+        {%- if guide_page != blank -%}
+          {{ guide_page.content }}
+        {%- else -%}
+          {%- comment -%} Placeholder from the Figma until the client provides the real tables {%- endcomment -%}
+          <table>
+            <thead>
+              <tr><th>Length (inches)</th><th>Length (centimeters)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>15</td><td>38.1</td></tr>
+              <tr><td>16</td><td>40.64</td></tr>
+              <tr><td>18</td><td>45.72</td></tr>
+              <tr><td>20</td><td>50.80</td></tr>
+            </tbody>
+          </table>
+        {%- endif -%}
+      </div>
+
+      {%- if block.settings.note != blank -%}
+        <div class="oph-size-guide__note">{{ block.settings.note }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</oph-drawer>
