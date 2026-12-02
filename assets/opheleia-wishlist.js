@@ -41,6 +41,7 @@
     document.querySelectorAll('[data-wishlist-count]').forEach((el) => {
       if (el.textContent !== String(items.length)) el.textContent = items.length;
     });
+    document.querySelectorAll('[data-wishlist-badge]').forEach((el) => el.toggleAttribute('data-empty', !items.length));
     document.querySelectorAll('[data-wishlist-toggle]').forEach((button) => {
       const active = items.includes(button.dataset.handle);
       button.setAttribute('aria-pressed', String(active));

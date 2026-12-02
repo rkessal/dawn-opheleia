@@ -1,0 +1,11 @@
+{%- comment -%} Opheleia — header cart: text on desktop, bag icon + count on mobile/tablet {%- endcomment -%}
+<span class="oph-header-text">cart ({{ cart.item_count }})</span>
+<span class="oph-header-icon" aria-hidden="true">
+  <svg width="13" height="15" viewBox="0 0 13 15" fill="none">
+    <path d="M1 4.5h11v10H1zM4 6V3a2.5 2.5 0 0 1 5 0v3" stroke="currentColor"/>
+  </svg>
+  {%- if cart.item_count > 0 -%}
+    <span class="oph-header-badge">{{ cart.item_count }}</span>
+  {%- endif -%}
+</span>
+<span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>

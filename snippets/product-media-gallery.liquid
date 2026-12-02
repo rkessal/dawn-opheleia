@@ -153,7 +153,20 @@
         </span>
       </button>
     </div>
+    {%- if media_count > 1 -%}
+      <div class="oph-gallery-progress medium-hide large-up-hide" style="--count: {{ media_count }}; --index: 0;" aria-hidden="true">
+        <span></span>
+      </div>
+    {%- endif -%}
   </slider-component>
+  <script>
+    (() => {
+      const slider = document.currentScript.previousElementSibling;
+      const bar = slider?.querySelector('.oph-gallery-progress');
+      if (!bar) return;
+      slider.addEventListener('slideChanged', (e) => bar.style.setProperty('--index', e.detail.currentPage - 1));
+    })();
+  </script>
   {%- if first_3d_model -%}
     <button
       class="button button--full-width product__xr-button"

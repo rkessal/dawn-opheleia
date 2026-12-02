@@ -226,3 +226,42 @@ body.oph-drawer-lock {
   text-transform: uppercase;
   color: rgb(10, 33, 10);
 }
+
+/* Header: text links on desktop, icons with counters below 990px (Figma mobile/tablet header) */
+.oph-header-icon {
+  display: none;
+  position: relative;
+  align-items: center;
+}
+.oph-header-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.8rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.3rem;
+  border-radius: 1rem;
+  background: rgb(10, 33, 10);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.oph-header-badge[data-empty] {
+  display: none;
+}
+@media screen and (max-width: 989px) {
+  .header__icons .oph-header-text {
+    display: none;
+  }
+  .header__icons .oph-header-icon {
+    display: inline-flex;
+  }
+  .header__icons .header__menu-item {
+    padding: 1rem 0.8rem;
+  }
+  .header__icons .header__menu-item span:not(.oph-header-badge, .oph-header-badge *) {
+    text-decoration: none;
+  }
+}

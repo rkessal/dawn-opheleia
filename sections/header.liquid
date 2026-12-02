@@ -250,13 +250,27 @@
         {%- render 'header-search', input_id: 'Search-In-Modal' -%}
       {%- endif -%}
 
-      <a href="{{ routes.root_url | remove_last: '/' }}/pages/wishlist" class="header__menu-item link header__wishlist small-hide" data-wishlist-link>
-        <span>wishlist (<span data-wishlist-count>0</span>)</span>
+      <a href="{{ routes.root_url | remove_last: '/' }}/pages/wishlist" class="header__menu-item link header__wishlist" data-wishlist-link>
+        <span class="oph-header-text">wishlist (<span data-wishlist-count>0</span>)</span>
+        <span class="oph-header-icon" aria-hidden="true">
+          <svg width="16" height="14" viewBox="0 0 20 17" fill="none">
+            <path d="M10 16.2 2.1 8.6A4.6 4.6 0 0 1 8.6 2.1L10 3.5l1.4-1.4a4.6 4.6 0 0 1 6.5 6.5L10 16.2Z" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span class="oph-header-badge" data-wishlist-badge><span data-wishlist-count>0</span></span>
+        </span>
+        <span class="visually-hidden">Wishlist</span>
       </a>
 
       {%- if shop.customer_accounts_enabled -%}
       <a  href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__menu-item link">
-        <span>account</span>
+        <span class="oph-header-text">account</span>
+        <span class="oph-header-icon" aria-hidden="true">
+          <svg width="11" height="14" viewBox="0 0 11 14" fill="none">
+            <circle cx="5.5" cy="4" r="3.2" stroke="currentColor"/>
+            <path d="M.5 13.5c0-3 2.2-5 5-5s5 2 5 5" stroke="currentColor"/>
+          </svg>
+        </span>
+        <span class="visually-hidden">{{ 'customer.account_fallback' | t }}</span>
       </a>
       {%- endif -%}
 
@@ -268,8 +282,8 @@
       {%- endfor -%}
 
 
-      <a href="{{ routes.cart_url }}" class="header__menu-item link">
-        <span>cart ({{ cart.item_count }})</span>
+      <a href="{{ routes.cart_url }}" class="header__menu-item link" id="cart-icon-bubble">
+        {%- render 'oph-cart-link-content' -%}
       </a>
     </div>
   </header>
