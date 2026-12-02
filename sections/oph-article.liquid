@@ -1,7 +1,8 @@
 {%- comment -%}
   Opheleia — journal article (Figma: Blog Open 2v)
-  Featured products come from the article metafield custom.featured_products (list of products).
-  In the article body, two images in the same paragraph are shown side by side.
+  Body: article metafield custom.content_blocks (list of "Article block" entries: Text, Small title,
+  Image, Two images, Full-width image). When empty, the normal article content is used.
+  Featured products: article metafield custom.featured_products.
 {%- endcomment -%}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -9,25 +10,72 @@
 <article class="oph-article section-{{ section.id }}-padding">
   <h1 class="oph-page-title oph-article__title">{{ article.title | escape }}</h1>
 
-  <div class="oph-article__column">
+  {%- assign content_blocks = article.metafields.custom.content_blocks.value -%}
+
+  {%- if content_blocks.size == 0 or section.settings.show_date -%}
+  <div class="oph-article__column oph-article__lead">
     {%- if section.settings.show_date -%}
       <p class="oph-article__meta">{{ article.published_at | date: '%d/%m/%y' }}</p>
     {%- endif -%}
 
-    {%- if article.excerpt.size > 0 and section.settings.show_excerpt -%}
+    {%- if article.excerpt.size > 0 and section.settings.show_excerpt and content_blocks.size == 0 -%}
       <div class="oph-article__intro rte">{{ article.excerpt }}</div>
     {%- endif -%}
-
-    {%- if article.image and section.settings.show_image -%}
-      <div class="oph-article__hero">
-        {{ article.image | image_url: width: 1800 | image_tag: sizes: '(min-width: 990px) 834px, 100vw', widths: '600, 900, 1200, 1800', loading: 'eager', fetchpriority: 'high', alt: article.image.alt | escape }}
-      </div>
-    {%- endif -%}
-
-    <div class="oph-article__content rte">
-      {{ article.content }}
-    </div>
   </div>
+  {%- endif -%}
+
+  {%- if content_blocks.size > 0 -%}
+    <div class="oph-article__blocks">
+      {%- for block in content_blocks -%}
+        {%- assign layout = block.layout.value | downcase -%}
+        {%- case layout -%}
+          {%- when 'small title' -%}
+            {%- if block.title != blank -%}
+              <h2 class="oph-ablock oph-ablock--title">{{ block.title.value | escape }}</h2>
+            {%- endif -%}
+          {%- when 'image' -%}
+            {%- if block.image != blank -%}
+              <figure class="oph-ablock oph-ablock--image">
+                {{ block.image.value | image_url: width: 1800 | image_tag: sizes: '(min-width: 990px) 834px, 100vw', widths: '600, 900, 1200, 1800', loading: 'lazy', alt: block.image.value.alt | escape }}
+              </figure>
+            {%- endif -%}
+          {%- when 'two images' -%}
+            <div class="oph-ablock oph-ablock--two-images">
+              {%- if block.image != blank -%}
+                {{ block.image.value | image_url: width: 900 | image_tag: sizes: '(min-width: 990px) 407px, 50vw', widths: '400, 600, 900', loading: 'lazy', alt: block.image.value.alt | escape }}
+              {%- endif -%}
+              {%- if block.image_2 != blank -%}
+                {{ block.image_2.value | image_url: width: 900 | image_tag: sizes: '(min-width: 990px) 407px, 50vw', widths: '400, 600, 900', loading: 'lazy', alt: block.image_2.value.alt | escape }}
+              {%- endif -%}
+            </div>
+          {%- when 'full-width image' -%}
+            {%- if block.image != blank -%}
+              <figure class="oph-ablock oph-ablock--full">
+                {{ block.image.value | image_url: width: 3400 | image_tag: sizes: '100vw', widths: '750, 1100, 1700, 2400, 3400', loading: 'lazy', alt: block.image.value.alt | escape }}
+                {%- if block.show_monogram.value -%}
+                  <img src="{{ 'icon-monogram.svg' | asset_url }}" class="oph-ablock__monogram" alt="" width="59" height="59" loading="lazy">
+                {%- endif -%}
+              </figure>
+            {%- endif -%}
+          {%- else -%}
+            {%- if block.text != blank -%}
+              <div class="oph-ablock oph-ablock--text rte">{{ block.text | metafield_tag }}</div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="oph-article__column">
+      {%- if article.image and section.settings.show_image -%}
+        <div class="oph-article__hero">
+          {{ article.image | image_url: width: 1800 | image_tag: sizes: '(min-width: 990px) 834px, 100vw', widths: '600, 900, 1200, 1800', loading: 'eager', fetchpriority: 'high', alt: article.image.alt | escape }}
+        </div>
+      {%- endif -%}
+      <div class="oph-article__content rte">
+        {{ article.content }}
+      </div>
+    </div>
+  {%- endif -%}
 
   {%- assign featured_products = article.metafields.custom.featured_products.value -%}
   {%- if featured_products.size > 0 -%}
@@ -61,8 +109,8 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
-    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt as intro", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": false },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt as intro (only without content blocks)", "default": true },
     { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
     { "type": "text", "id": "products_heading", "label": "Featured products heading", "default": "Featured products" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 80 },

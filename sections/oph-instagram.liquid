@@ -1,0 +1,73 @@
+{%- comment -%} Opheleia — "Join our community on Instagram" grid (Figma: Blog Open 2v) {%- endcomment -%}
+<div class="oph-instagram section-{{ section.id }}-padding">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="oph-section-title">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.heading | escape }}</a>
+      {%- else -%}
+        {{ section.settings.heading | escape }}
+      {%- endif -%}
+    </h2>
+  {%- endif -%}
+
+  <ul class="oph-instagram__grid" role="list">
+    {%- for block in section.blocks -%}
+      <li class="oph-instagram__item" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link | default: section.settings.link }}" target="_blank" rel="noopener" aria-label="{{ section.settings.heading | escape }}">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: sizes: '(min-width: 990px) 25vw, 50vw', widths: '400, 600, 900', loading: 'lazy', alt: block.settings.image.alt | escape }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Instagram grid",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join our community on Instagram" },
+    { "type": "url", "id": "link", "label": "Instagram profile link" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 108 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 100 }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Post link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram grid",
+      "blocks": [
+        { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" },
+        { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}

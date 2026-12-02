@@ -3,32 +3,86 @@
     "main": {
       "type": "oph-article",
       "settings": {
-        "show_date": true,
+        "show_date": false,
         "show_excerpt": true,
         "show_image": true,
         "products_heading": "Featured products",
         "padding_top": 80,
-        "padding_bottom": 100
+        "padding_bottom": 0
       }
     },
-    "related": {
-      "type": "featured-blog",
+    "instagram": {
+      "type": "oph-instagram",
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle136.png"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle137.png"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle138.png"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle139.png"
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_140.png"
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle141.png"
+          }
+        },
+        "image_7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle142.png"
+          }
+        },
+        "image_8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle143.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8"
+      ],
       "settings": {
-        "blog": "news",
-        "post_limit": 4,
-        "heading": "More from the journal",
-        "heading_size": "h2",
-        "columns_desktop": 4,
-        "show_view_all": false,
-        "show_image": true,
-        "show_date": true,
-        "show_author": false,
-        "color_scheme": "",
-        "padding_top": 40,
+        "heading": "Join our community on Instagram",
+        "link": "https://www.instagram.com/",
+        "padding_top": 108,
         "padding_bottom": 100
       }
     }
   },
-  "order": ["main", "related"]
+  "order": [
+    "main",
+    "instagram"
+  ]
 }
-

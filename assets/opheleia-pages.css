@@ -658,3 +658,127 @@
     height: auto !important;
   }
 }
+
+/* Article content blocks (Figma: Blog Open 2v) */
+.oph-article__lead {
+  margin-top: 6.8rem;
+}
+.oph-article__lead:empty {
+  display: none;
+}
+.oph-article__blocks {
+  margin-top: 6.8rem;
+}
+.oph-article__lead + .oph-article__blocks {
+  margin-top: 4rem;
+}
+.oph-ablock {
+  max-width: 83.4rem;
+  margin: 0 auto 4rem;
+}
+.oph-ablock--text {
+  font-size: 1.3rem;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.oph-ablock--text p {
+  margin: 0 0 1.5rem;
+}
+.oph-ablock--text > :last-child {
+  margin-bottom: 0;
+}
+.oph-ablock--title {
+  margin-bottom: 2.5rem;
+  font-family: 'Scotch Display Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.oph-ablock--image {
+  aspect-ratio: 834 / 576;
+  overflow: hidden;
+}
+.oph-ablock img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.oph-ablock--two-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.oph-ablock--two-images img {
+  aspect-ratio: 407 / 450;
+}
+.oph-ablock--full {
+  position: relative;
+  max-width: none;
+  aspect-ratio: 1688 / 950;
+  overflow: hidden;
+}
+.oph-ablock__monogram {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5.9rem !important;
+  height: 5.9rem !important;
+  transform: translate(-50%, -50%);
+  filter: brightness(0) invert(1);
+}
+.oph-article__products {
+  margin-top: 11rem;
+}
+
+/* Instagram grid */
+.oph-instagram {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.oph-instagram .oph-section-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.oph-instagram__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.oph-instagram__item a {
+  display: block;
+  aspect-ratio: 407 / 507;
+  overflow: hidden;
+  background: rgba(104, 117, 101, 0.15);
+}
+.oph-instagram__item img,
+.oph-instagram__item svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.oph-instagram__item a:hover img {
+  transform: scale(1.03);
+}
+@media screen and (max-width: 749px) {
+  .oph-ablock--full {
+    aspect-ratio: 4 / 5;
+  }
+  .oph-ablock--two-images {
+    gap: 1rem;
+  }
+  .oph-instagram {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .oph-instagram__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
