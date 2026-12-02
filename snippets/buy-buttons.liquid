@@ -60,7 +60,14 @@
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
         {%- endif -%}
 
-        {%- if product.tags contains 'locket' -%}
+        {%- liquid
+          assign product_category = product.metafields.custom.category.value | downcase
+          assign is_locket = false
+          if product_category contains 'locket' or product.tags contains 'locket'
+            assign is_locket = true
+          endif
+        -%}
+        {%- if is_locket -%}
           {%- render 'oph-locket-uploads', section_id: section_id -%}
         {%- endif -%}
 

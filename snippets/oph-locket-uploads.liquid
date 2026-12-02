@@ -1,6 +1,6 @@
 {% comment %}
   Opheleia — locket photo uploads (Figma: Product page / Locket / load image function)
-  Shown on products tagged "locket". The two photos are sent as line item properties
+  Shown on products whose Category metafield (custom.category) is "Lockets", or tagged "locket". The two photos are sent as line item properties
   ("Image left" / "Image right") and appear on the order in Shopify admin.
 {% endcomment %}
 {%- assign uploads_id = 'LocketUploads-' | append: section_id -%}
