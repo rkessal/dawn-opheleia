@@ -1,0 +1,141 @@
+{%- comment -%}
+  Opheleia — FAQ (Figma: FAQ)
+  Blocks: "Category" starts a group, the "Question" blocks after it belong to that group.
+{%- endcomment -%}
+<div class="oph-faq section-{{ section.id }}-padding">
+  <h1 class="oph-faq__title">{{ section.settings.title | default: page.title | escape }}</h1>
+
+  <div class="oph-faq__layout">
+    <div class="oph-faq__main">
+      {%- if section.settings.image_1 != blank or section.settings.image_2 != blank -%}
+        <div class="oph-faq__images">
+          {%- for i in (1..2) -%}
+            {%- liquid
+              if i == 1
+                assign img = section.settings.image_1
+              else
+                assign img = section.settings.image_2
+              endif
+            -%}
+            <div class="oph-faq__image oph-faq__image--{{ i }}">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 2000 | image_tag: sizes: '(min-width: 990px) 60vw, 100vw', widths: '500, 800, 1200, 1600, 2000', loading: 'eager', alt: img.alt | escape }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="oph-faq__content">
+        {%- assign group_open = false -%}
+        {%- assign question_index = 0 -%}
+        {%- assign first_question = true -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'category' -%}
+              {%- if group_open -%}</div></div>{%- endif -%}
+              {%- assign group_open = true -%}
+              {%- assign question_index = 0 -%}
+              <div class="oph-faq__group" id="faq-{{ block.id }}" data-faq-group {{ block.shopify_attributes }}>
+                <h2 class="oph-faq__group-title">{{ block.settings.title | escape }}</h2>
+                <div class="oph-faq__list">
+            {%- when 'question' -%}
+              {%- unless group_open -%}
+                {%- assign group_open = true -%}
+                <div class="oph-faq__group"><div class="oph-faq__list">
+              {%- endunless -%}
+              {%- assign question_index = question_index | plus: 1 -%}
+              <details class="oph-faq__item" {% if first_question and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+                {%- assign first_question = false -%}
+                <summary class="oph-faq__question">
+                  <span class="oph-faq__number">{% if question_index < 10 %}0{% endif %}{{ question_index }}</span>
+                  <span class="oph-faq__question-text">{{ block.settings.question | escape }}</span>
+                  <span class="oph-faq__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="oph-faq__answer rte">{{ block.settings.answer }}</div>
+              </details>
+          {%- endcase -%}
+        {%- endfor -%}
+        {%- if group_open -%}</div></div>{%- endif -%}
+      </div>
+    </div>
+
+    <aside class="oph-faq__nav" aria-label="FAQ categories">
+      <h2 class="oph-faq__nav-title">{{ section.settings.nav_title | escape }}</h2>
+      <ul class="oph-faq__nav-list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            <li>
+              <a href="#faq-{{ block.id }}" class="oph-faq__nav-link{% if forloop.first %} is-active{% endif %}" data-faq-link="faq-{{ block.id }}">
+                <span>{{ block.settings.title | escape }}</span>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M1 12 12 1M12 1H4M12 1v8" stroke="currentColor"/>
+                </svg>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const links = document.querySelectorAll('[data-faq-link]');
+    const groups = document.querySelectorAll('[data-faq-group]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const setActive = (id) => links.forEach((l) => l.classList.toggle('is-active', l.dataset.faqLink === id));
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    groups.forEach((g) => observer.observe(g));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "FAQs" },
+    { "type": "text", "id": "nav_title", "label": "Categories title", "default": "Categories:" },
+    { "type": "image_picker", "id": "image_1", "label": "Image left" },
+    { "type": "image_picker", "id": "image_2", "label": "Image right" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first question", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 100 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [{ "type": "text", "id": "title", "label": "Title", "default": "Orders" }]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question topic here, header" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer goes here.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ" }]
+}
+{% endschema %}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}

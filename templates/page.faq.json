@@ -1,0 +1,351 @@
+{
+  "sections": {
+    "main": {
+      "type": "oph-faq",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Orders"
+          }
+        },
+        "question_1_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_1_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_1_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_1_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_1_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "Payments"
+          }
+        },
+        "question_2_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_2_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_2_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_2_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_2_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "Shipping"
+          }
+        },
+        "question_3_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_3_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_3_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_3_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_3_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "title": "Production"
+          }
+        },
+        "question_4_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_4_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_4_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_4_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_4_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "title": "Returns"
+          }
+        },
+        "question_5_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_5_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_5_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_5_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_5_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "title": "Repairs & refurbishment"
+          }
+        },
+        "question_6_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_6_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_6_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_6_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_6_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "category_7": {
+          "type": "category",
+          "settings": {
+            "title": "Sizing & bespoke"
+          }
+        },
+        "question_7_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_7_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_7_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_7_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        },
+        "question_7_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question topic here, header",
+            "answer": "<p>Jewellery has always been more than decoration — it is a language of symbols, emotions, and stories. Behind every piece that reaches your hands lies not only precious material, but also countless hours of human dedication.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "question_1_1",
+        "question_1_2",
+        "question_1_3",
+        "question_1_4",
+        "question_1_5",
+        "category_2",
+        "question_2_1",
+        "question_2_2",
+        "question_2_3",
+        "question_2_4",
+        "question_2_5",
+        "category_3",
+        "question_3_1",
+        "question_3_2",
+        "question_3_3",
+        "question_3_4",
+        "question_3_5",
+        "category_4",
+        "question_4_1",
+        "question_4_2",
+        "question_4_3",
+        "question_4_4",
+        "question_4_5",
+        "category_5",
+        "question_5_1",
+        "question_5_2",
+        "question_5_3",
+        "question_5_4",
+        "question_5_5",
+        "category_6",
+        "question_6_1",
+        "question_6_2",
+        "question_6_3",
+        "question_6_4",
+        "question_6_5",
+        "category_7",
+        "question_7_1",
+        "question_7_2",
+        "question_7_3",
+        "question_7_4",
+        "question_7_5"
+      ],
+      "settings": {
+        "title": "FAQs",
+        "nav_title": "Categories:",
+        "open_first": true,
+        "padding_top": 80,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
+
