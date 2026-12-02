@@ -1,0 +1,79 @@
+{% comment %}
+  Opheleia — locket photo uploads (Figma: Product page / Locket / load image function)
+  Shown on products tagged "locket". The two photos are sent as line item properties
+  ("Image left" / "Image right") and appear on the order in Shopify admin.
+{% endcomment %}
+{%- assign uploads_id = 'LocketUploads-' | append: section_id -%}
+<oph-locket-uploads class="oph-locket" id="{{ uploads_id }}">
+  {%- assign locket_sides = 'Image left,Image right' | split: ',' -%}
+  {%- for side in locket_sides -%}
+    {%- assign input_id = uploads_id | append: '-' | append: forloop.index -%}
+    <div class="oph-locket__item">
+      <label class="oph-locket__box" for="{{ input_id }}">
+        <input
+          type="file"
+          id="{{ input_id }}"
+          class="oph-locket__input"
+          name="properties[{{ side }}]"
+          accept="image/jpeg,image/png,image/webp,image/heic"
+          required
+          data-max-size="20971520"
+        >
+        <img class="oph-locket__preview" alt="" hidden>
+        <svg class="oph-locket__icon" width="19" height="12" viewBox="0 0 19 12" fill="none" aria-hidden="true" focusable="false">
+          <path d="M9.5 8V1M9.5 1L6.5 4M9.5 1l3 3M.5 7.5v4h18v-4" stroke="currentColor"/>
+        </svg>
+        <span class="visually-hidden">Upload {{ side | downcase }}</span>
+      </label>
+      <span class="oph-locket__label">{{ side }}</span>
+      <button type="button" class="oph-locket__remove" hidden>Remove</button>
+    </div>
+  {%- endfor -%}
+  <p class="oph-locket__error" role="alert" hidden></p>
+</oph-locket-uploads>
+
+<script>
+  if (!customElements.get('oph-locket-uploads')) {
+    customElements.define(
+      'oph-locket-uploads',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.error = this.querySelector('.oph-locket__error');
+          this.querySelectorAll('.oph-locket__item').forEach((item) => {
+            const input = item.querySelector('input');
+            const preview = item.querySelector('.oph-locket__preview');
+            const remove = item.querySelector('.oph-locket__remove');
+            input.addEventListener('change', () => {
+              const file = input.files[0];
+              this.error.hidden = true;
+              if (preview.src) URL.revokeObjectURL(preview.src);
+              if (!file) return this.reset(input, preview, remove);
+              if (file.size > Number(input.dataset.maxSize)) {
+                this.error.textContent = 'Please choose a photo smaller than 20 MB.';
+                this.error.hidden = false;
+                input.value = '';
+                return this.reset(input, preview, remove);
+              }
+              preview.src = URL.createObjectURL(file);
+              preview.hidden = false;
+              remove.hidden = false;
+              item.classList.add('has-image');
+            });
+            remove.addEventListener('click', () => {
+              input.value = '';
+              if (preview.src) URL.revokeObjectURL(preview.src);
+              this.reset(input, preview, remove);
+            });
+          });
+        }
+
+        reset(input, preview, remove) {
+          preview.hidden = true;
+          preview.removeAttribute('src');
+          remove.hidden = true;
+          input.closest('.oph-locket__item').classList.remove('has-image');
+        }
+      }
+    );
+  }
+</script>

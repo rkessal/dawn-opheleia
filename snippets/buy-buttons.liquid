@@ -60,6 +60,10 @@
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
         {%- endif -%}
 
+        {%- if product.tags contains 'locket' -%}
+          {%- render 'oph-locket-uploads', section_id: section_id -%}
+        {%- endif -%}
+
         <div class="product-form__buttons">
           {%- liquid
             assign check_against_inventory = true
