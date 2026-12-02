@@ -1,0 +1,185 @@
+/* Opheleia — product page (Figma: "Correct placement for all objects") */
+.product {
+  --oph-green: 10, 33, 10;
+  --oph-grey: 104, 117, 101;
+}
+
+/* Text sizes */
+.product__info-container .product__text,
+.product__info-container .price,
+.product__info-container .price-item,
+.product__info-container .product-form__input,
+.product__info-container .accordion__title,
+.product__info-container .product-form__submit {
+  font-size: 1.2rem;
+  letter-spacing: 0;
+}
+.product__info-container .product__text {
+  color: rgb(var(--oph-grey));
+  line-height: normal;
+}
+.product__info-container .price {
+  margin: 0;
+  line-height: normal;
+  color: rgb(var(--oph-green));
+}
+
+/* Variant options: selected = green + underline, idle = grey, hover = green without underline,
+   unavailable = crossed out */
+.product__info-container variant-selects .product-form__input.product-form__input--pill {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: normal;
+}
+.product__info-container .product-form__input--pill > div:first-of-type {
+  margin-right: 2rem;
+  color: rgb(var(--oph-green));
+}
+.product__info-container .product-form__input--pill input[type='radio'] + label {
+  margin: 0 2rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--oph-grey));
+  text-decoration: none;
+  line-height: normal;
+  transition: color 0.2s ease;
+}
+.product__info-container .product-form__input--pill input[type='radio'] + label:last-of-type {
+  margin-right: 0;
+}
+.product__info-container .product-form__input--pill input[type='radio'] + label:hover {
+  color: rgb(var(--oph-green));
+  text-decoration: none;
+}
+.product__info-container .product-form__input--pill input[type='radio']:checked + label {
+  color: rgb(var(--oph-green));
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.product__info-container .product-form__input--pill input[type='radio'].disabled + label,
+.product__info-container .product-form__input--pill input[type='radio']:disabled + label {
+  text-decoration: line-through;
+}
+.product__info-container .product-form__input--pill input[type='radio'].disabled:checked + label,
+.product__info-container .product-form__input--pill input[type='radio']:disabled:checked + label {
+  text-decoration: underline line-through;
+}
+
+/* Add to bag */
+.product__info-container product-form.product-form {
+  margin: 0;
+}
+.product__info-container .product-form__submit {
+  width: 100%;
+  min-height: 4.6rem;
+  margin: 0;
+  background-color: rgb(var(--oph-green));
+  color: #fff;
+  text-transform: uppercase;
+}
+.product__info-container .product-form__submit::before,
+.product__info-container .product-form__submit::after {
+  box-shadow: none;
+}
+.product__info-container .product-form__buttons {
+  max-width: none;
+}
+
+/* Accordions */
+.product__info-container .product__accordion summary {
+  padding: 1.5rem 0;
+  line-height: normal;
+}
+.product__info-container .product__accordion .accordion__title {
+  font-family: var(--font-body-family);
+  text-transform: uppercase;
+  line-height: normal;
+}
+.product__info-container .product__accordion .accordion__toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: rgb(var(--oph-grey));
+}
+.product__info-container .product__accordion .accordion__toggle::before {
+  content: '+';
+}
+.product__info-container .product__accordion details[open] > summary .accordion__toggle::before {
+  content: '-';
+}
+.product__info-container .product__accordion .accordion__content {
+  padding: 0 0 5rem;
+  font-size: 1.3rem;
+  line-height: normal;
+  color: rgb(var(--oph-green));
+}
+.product__info-container .product__accordion + .product__accordion,
+.product__info-container .product__accordion {
+  margin-top: 0;
+}
+
+/* Vertical rhythm: 15px inside the heading group, 50px between groups */
+.product__info-container > * + * {
+  margin: 0;
+}
+.product__info-container .product__title {
+  margin-bottom: 0;
+}
+.product__info-container .product__title h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.product__info-container .product__title + .product__text,
+.product__info-container .product__text + [id^='price-'] {
+  margin-top: 1.5rem;
+}
+.product__info-container [id^='price-'] + * {
+  margin-top: 0;
+}
+.product__info-container variant-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  margin-top: 5rem;
+}
+.product__info-container variant-selects + * ,
+.product__info-container [id^='price-'] ~ div:has(product-form) {
+  margin-top: 5rem;
+}
+.product__info-container .product__accordion:first-of-type,
+.product__info-container div:has(product-form) + .product__accordion {
+  margin-top: 5rem;
+}
+
+@media screen and (min-width: 990px) {
+  /* Image flush to the left edge, half width minus the grid gutter (854 / 1728) */
+  product-info > .page-width {
+    max-width: none;
+    padding: 0;
+  }
+  .product.grid {
+    column-gap: 0;
+    margin: 0;
+  }
+  .product--medium:not(.product--no-media) .product__media-wrapper {
+    width: calc(854 / 1728 * 100%);
+    max-width: none;
+    margin-left: 0;
+  }
+  .product--medium:not(.product--no-media) .product__info-wrapper {
+    width: calc(874 / 1728 * 100%);
+    max-width: none;
+    padding: 0 0 0 calc(162 / 1728 * 100vw);
+  }
+  .product__info-container {
+    max-width: calc(549 / 1728 * 100vw);
+    padding-top: 15rem;
+  }
+}

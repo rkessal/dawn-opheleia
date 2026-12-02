@@ -283,7 +283,8 @@
         {% elsif block.settings.content_type == 'country' %}
           {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
             <localization-form>
-              {%- form 'localization', id: 'FooterCountryForm-' | append: 'localization', class: 'localization-form' -%}
+              {%- assign footer_country_form_id = 'FooterCountryForm-' | append: 'localization' -%}
+              {%- form 'localization', id: footer_country_form_id, class: 'localization-form' -%}
                 {%- render 'country-localization', localPosition: 'FooterCountry' -%}
               {%- endform -%}
             </localization-form>

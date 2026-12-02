@@ -2437,6 +2437,7 @@ input[type='checkbox'] {
   display: block;
   position: relative;
   background-color: rgb(var(--color-background));
+  box-shadow: 0 0 3px 0 rgba(104, 117, 101, 0.25);
 }
 
 .header-wrapper--border-bottom {
