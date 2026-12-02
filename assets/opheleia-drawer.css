@@ -204,6 +204,9 @@ body.oph-drawer-lock {
   margin: 0 auto 6rem;
   text-align: center;
 }
+.oph-wishlist__empty[hidden] {
+  display: none;
+}
 .oph-wishlist__empty {
   display: flex;
   flex-direction: column;
