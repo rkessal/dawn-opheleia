@@ -1,0 +1,17 @@
+{% comment %}
+  Opheleia — wishlist heart. Accepts: product, class (optional)
+{% endcomment %}
+<button
+  type="button"
+  class="oph-wishlist-button {{ class }}"
+  data-wishlist-toggle
+  data-handle="{{ product.handle }}"
+  aria-pressed="false"
+  aria-label="Add {{ product.title | escape }} to wishlist"
+  data-label-add="Add {{ product.title | escape }} to wishlist"
+  data-label-remove="Remove {{ product.title | escape }} from wishlist"
+>
+  <svg width="20" height="17" viewBox="0 0 20 17" aria-hidden="true" focusable="false">
+    <path d="M10 16.2 2.1 8.6A4.6 4.6 0 0 1 8.6 2.1L10 3.5l1.4-1.4a4.6 4.6 0 0 1 6.5 6.5L10 16.2Z" stroke="currentColor" stroke-width="1"/>
+  </svg>
+</button>

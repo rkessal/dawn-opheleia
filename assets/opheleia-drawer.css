@@ -169,3 +169,60 @@ body.oph-drawer-lock {
   color: rgb(104, 117, 101);
   text-align: center;
 }
+
+/* Wishlist */
+.oph-wishlist-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(10, 33, 10);
+  cursor: pointer;
+}
+.oph-wishlist-button svg {
+  width: 2rem;
+  height: 1.7rem;
+  fill: transparent;
+  transition: fill 0.2s ease;
+}
+.oph-wishlist-button:hover svg,
+.oph-wishlist-button.is-active svg {
+  fill: currentColor;
+}
+.oph-wishlist-button--card {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 2;
+}
+.oph-wishlist__item {
+  position: relative;
+}
+.oph-wishlist__header {
+  max-width: 44.7rem;
+  margin: 0 auto 6rem;
+  text-align: center;
+}
+.oph-wishlist__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  font-size: 1.3rem;
+  color: rgb(104, 117, 101);
+}
+.oph-drawer__link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20rem;
+  padding: 0 2rem;
+  text-decoration: none;
+}
+.oph-drawer__secondary-link {
+  align-self: center;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: rgb(10, 33, 10);
+}

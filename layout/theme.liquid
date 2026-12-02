@@ -32,6 +32,10 @@
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'opheleia-drawer.js' | asset_url }}" defer="defer"></script>
+    <script>
+      window.ophCustomer = {{ customer.id | json }} ? { id: {{ customer.id | json }} } : null;
+    </script>
+    <script src="{{ 'opheleia-wishlist.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
@@ -375,5 +379,9 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    {%- unless customer -%}
+      {%- render 'oph-wishlist-login' -%}
+    {%- endunless -%}
   </body>
 </html>

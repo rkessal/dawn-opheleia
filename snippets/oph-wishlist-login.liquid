@@ -1,0 +1,21 @@
+{% comment %}
+  Opheleia — "log in to save to wishlist" drawer (Figma: Wishlist when user is not authorized)
+  The store uses Shopify's new customer accounts, so sign-in happens on Shopify's hosted page.
+{% endcomment %}
+<oph-drawer id="WishlistLogin" hidden>
+  <div class="oph-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="WishlistLogin-title">
+    <div class="oph-drawer__head">
+      {%- render 'oph-drawer-close' -%}
+      <span class="oph-drawer__label">Wishlist</span>
+    </div>
+    <div class="oph-drawer__body">
+      <img src="{{ 'icon-monogram.svg' | asset_url }}" class="oph-drawer__mark" alt="" width="40" height="40" loading="lazy">
+      <h2 class="oph-drawer__title" id="WishlistLogin-title">Login</h2>
+      <p class="oph-drawer__text">Please log in to save item to your wishlist</p>
+      <div class="oph-drawer__form">
+        <a class="oph-drawer__button oph-drawer__button--outline oph-drawer__link-button" href="{{ routes.account_login_url }}">Log in</a>
+        <a class="oph-drawer__secondary-link" href="{{ routes.account_login_url }}">Create an account</a>
+      </div>
+    </div>
+  </div>
+</oph-drawer>

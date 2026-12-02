@@ -319,3 +319,18 @@
     width: calc(50% - 0.75rem);
   }
 }
+
+/* Wishlist heart on the title row */
+.product__info-container .product__title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.product__info-container .product__title > a {
+  display: none;
+}
+.product__info-container .oph-wishlist-button--title {
+  flex-shrink: 0;
+  margin-top: 0.4rem;
+}

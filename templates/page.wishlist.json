@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "oph-wishlist",
+      "settings": {
+        "heading": "Wishlist",
+        "empty_text": "Your wishlist is empty.",
+        "empty_button": "Discover the collection",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": ["main"]
+}
